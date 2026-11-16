@@ -150,7 +150,7 @@ MonoBehaviour:
   strenght: 7
   point1: {fileID: 2397140558263890786}
   point2: {fileID: 3468690842160131181}
-  scaleTime: 0.15
+  scaleTime: 0.09
 --- !u!1 &8963710653357055657
 GameObject:
   m_ObjectHideFlags: 0

@@ -66,17 +66,13 @@ public class SelfPaddle : MonoBehaviour
                 canShoot = true;
                 propulsionItems.propultionItems[^1].SetActive(true);
                 propulsionItems.propultionItems.RemoveAt(propulsionItems.propultionItems.Count-1);
+                propulsionItems.RefreshNumber();
             }
         }
         if (ctx.canceled && canShoot)
         {
-            anim.Play();
             Time.timeScale = 1;
-            powerLevel = 1;
-            strenght = strenghtLevel1;
-            timerLancer = false;
-            timer = 0;
-            canShoot  = false;
+            anim.Play();
             if (tuto != null && tuto.itemTutorialDone)
             {
                 tuto.ItemTutorialDone();
@@ -110,8 +106,14 @@ public class SelfPaddle : MonoBehaviour
     public void PropulceBall()
     {
         Vector3 force;
+        rb.linearVelocity = Vector3.zero;
         force = (point2.transform.position - point1.transform.position).normalized*strenght;
         rb.AddForce(force, ForceMode.Impulse);
+        powerLevel = 1;
+        strenght = strenghtLevel1;
+        timerLancer = false;
+        timer = 0;
+        canShoot  = false;
     }
     
 }
