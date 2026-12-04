@@ -7,9 +7,15 @@ public class RecupItem : MonoBehaviour
 {
     public List<GameObject> propultionItems;
     public TextMeshProUGUI dashNumber;
+    private Animation dashNumberAnimation;
     
     [SerializeField] private Tutorial tuto;
 
+    void Start()
+    {
+        dashNumberAnimation = dashNumber.gameObject.GetComponentInParent<Animation>();    
+    }
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "PropultionItem")
@@ -27,5 +33,6 @@ public class RecupItem : MonoBehaviour
     public void RefreshNumber()
     {
         dashNumber.text = propultionItems.Count.ToString();
+        dashNumberAnimation.Play();
     }
 }

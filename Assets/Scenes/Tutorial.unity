@@ -702,6 +702,8 @@ MonoBehaviour:
   lifeCountText: {fileID: 0}
   originePos: {fileID: 730414875}
   currentCamera: {fileID: 0}
+  seconde: 0
+  minute: 0
 --- !u!4 &443280826
 Transform:
   m_ObjectHideFlags: 0
@@ -3394,7 +3396,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2038357182
 Transform:
   m_ObjectHideFlags: 0
@@ -3445,7 +3447,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9471fdaf0880fe4eac710c0a842f1fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KillZone
-  gameManager: {fileID: 0}
 --- !u!65 &2055988096
 BoxCollider:
   m_ObjectHideFlags: 0

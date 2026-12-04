@@ -8,7 +8,9 @@ public class ScoreManager : MonoBehaviour
     public static ScoreManager instance;
     
     public TextMeshProUGUI scoreText;
+    private Animation scoreAnimation;
     public TextMeshProUGUI modifierText;
+    private Animation modifierAnimation;
     public float score;
     public float objectif = 500;
     
@@ -19,6 +21,8 @@ public class ScoreManager : MonoBehaviour
         { Zones.Zone3, 2f },
     };
     [HideInInspector] public Zones activeZone = Zones.Zone1;
+    
+    [SerializeField] private GameObject endPortalCountainer;
 
     private void Awake()
     {
@@ -29,7 +33,9 @@ public class ScoreManager : MonoBehaviour
     void Start()
     {
         scoreText = GameObject.Find("ScoreText").GetComponent<TextMeshProUGUI>();
+        scoreAnimation = GameObject.Find("ScoreText").GetComponent<Animation>();
         modifierText = GameObject.Find("ModifierText").GetComponent<TextMeshProUGUI>();
+        modifierAnimation = GameObject.Find("ModifierText").GetComponent<Animation>();
         RefreshScoreText();
         RefreshModifierText();
     }
@@ -37,7 +43,7 @@ public class ScoreManager : MonoBehaviour
     public void AddScore(float points)
     {
         score += points * zonesModifiers[activeZone];
-        score = Mathf.Clamp(score, 0, objectif);
+        IsScoreObjetif();
         RefreshScoreText();
     }
 
@@ -46,6 +52,7 @@ public class ScoreManager : MonoBehaviour
         if (scoreText != null)
         {
             scoreText.text = "Objectif : " + score + "/" + objectif;
+            scoreAnimation.Play();
         }
     }
     
@@ -54,6 +61,19 @@ public class ScoreManager : MonoBehaviour
         if (modifierText != null)
         {
             modifierText.text = "X" + zonesModifiers[activeZone];
+            modifierAnimation.Play();
+        }
+    }
+
+    void IsScoreObjetif()
+    {
+        if (score >= objectif)
+        {
+            endPortalCountainer.SetActive(true);
+        }
+        else
+        {
+            endPortalCountainer.SetActive(false);
         }
     }
 }

@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SolZonne1
       objectReference: {fileID: 0}
+    - target: {fileID: 1296726276064732980, guid: f4743b6eeb057ec48a6770e5560c5953, type: 3}
+      propertyPath: m_TagString
+      value: Obstacle
+      objectReference: {fileID: 0}
     - target: {fileID: 1924502698031365518, guid: f4743b6eeb057ec48a6770e5560c5953, type: 3}
       propertyPath: m_LocalScale.x
       value: 6.158409

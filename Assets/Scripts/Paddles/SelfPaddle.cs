@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class SelfPaddle : MonoBehaviour
 {
@@ -13,21 +14,35 @@ public class SelfPaddle : MonoBehaviour
     private RecupItem propulsionItems;
     [SerializeField] private Tutorial tuto;
 
+    [Header("Indicateur")]
     [SerializeField] private GameObject paddle;
+    [SerializeField] private GameObject wings;
+    private SpriteRenderer wingsRenderer;
     private Material paddleMaterial;
+    [SerializeField] private Color colorLV1;
+    [SerializeField] private Color colorLV2;
+    [SerializeField] private Color colorLV3;
+    private float lerpValue = 0;
+    private Color actualColor;
+    private Color nextColor;
 
+    [Header("Stat")]
     [SerializeField] private int powerLevel = 1;
     [Range(5f,50.0f)] public float strenghtLevel1;
     [Range(5f,50.0f)] public float strenghtLevel2;
     [Range(5f,50.0f)] public float strenghtLevel3;
     [HideInInspector] public float strenght = 1;
+    [SerializeField] [Range(0, 1f)] private float scaleTime;
+    public float timeToLevel1 = 1f;
+    public float timeToLevel2 = 2f;
+    
+    [Header("Direction")]
     public GameObject point1;
     public GameObject point2;
-
-    [SerializeField] [Range(0, 1f)] private float scaleTime;
     
     private bool timerLancer = false;
     private float timer = 0;
+    
     private bool canShoot = false;
 
     void Start()
@@ -40,6 +55,7 @@ public class SelfPaddle : MonoBehaviour
         propulsionItems = ball.GetComponent<RecupItem>();
         strenghtLevel1 = strenght;
         paddleMaterial = paddle.transform.GetChild(0).GetComponent<MeshRenderer>().material;
+        wingsRenderer = wings.GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -49,6 +65,9 @@ public class SelfPaddle : MonoBehaviour
         if (timerLancer)
         {
             timer += Time.unscaledDeltaTime;
+            paddleMaterial.color = Color.Lerp(actualColor, nextColor, lerpValue);
+            wingsRenderer.color = Color.Lerp(actualColor, nextColor, lerpValue);
+            lerpValue += Time.unscaledDeltaTime;
             ChangePower();
         }
     }
@@ -59,8 +78,12 @@ public class SelfPaddle : MonoBehaviour
         {
             if (ctx.started)
             {
-                paddleMaterial.color = Color.red;
+                lerpValue = 0;
+                actualColor = colorLV1;
+                nextColor = colorLV2;
+                strenght = strenghtLevel1;
                 Time.timeScale = scaleTime;
+                wings.SetActive(true);
                 paddle.SetActive(true);
                 timerLancer = true;
                 canShoot = true;
@@ -69,6 +92,7 @@ public class SelfPaddle : MonoBehaviour
                 propulsionItems.RefreshNumber();
             }
         }
+        
         if (ctx.canceled && canShoot)
         {
             Time.timeScale = 1;
@@ -83,17 +107,19 @@ public class SelfPaddle : MonoBehaviour
 
     private void ChangePower()
     {
-        if (timer > 1.5f && powerLevel == 1)
+        if (timer > timeToLevel1 && powerLevel == 1)
         {
             powerLevel++;
             strenght = strenghtLevel2;
-            paddleMaterial.color = Color.yellow;
+            actualColor = colorLV2;
+            nextColor = colorLV3;
+            lerpValue = 0;
         }
-        else if (timer > 2.5f && powerLevel == 2)
+        else if (timer > timeToLevel2 && powerLevel == 2)
         {
             powerLevel++;
             strenght = strenghtLevel3;
-            paddleMaterial.color = Color.green;
+            actualColor = colorLV3;
         }
     }
 
@@ -110,7 +136,6 @@ public class SelfPaddle : MonoBehaviour
         force = (point2.transform.position - point1.transform.position).normalized*strenght;
         rb.AddForce(force, ForceMode.Impulse);
         powerLevel = 1;
-        strenght = strenghtLevel1;
         timerLancer = false;
         timer = 0;
         canShoot  = false;

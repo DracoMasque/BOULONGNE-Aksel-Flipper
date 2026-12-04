@@ -10,7 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1761209879378458, guid: 69a330a8f929e6b43b218d0ab8bb19e8, type: 3}
       propertyPath: m_Name
-      value: Torii_Hachiman_Med1_LOD Variant
+      value: MurZone2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761209879378458, guid: 69a330a8f929e6b43b218d0ab8bb19e8, type: 3}
+      propertyPath: m_TagString
+      value: Obstacle
       objectReference: {fileID: 0}
     - target: {fileID: 4897478917161996, guid: 69a330a8f929e6b43b218d0ab8bb19e8, type: 3}
       propertyPath: m_LocalScale.x

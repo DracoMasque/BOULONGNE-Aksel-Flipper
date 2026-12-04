@@ -128,9 +128,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e5a4776ffe1f834a8de7749452abab4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  strenght: 10
+  strenght: 16
   animation: {fileID: 6445864549170875546}
   score: 10
+  giveScore: 1
+  incremantModifier: 1
 --- !u!111 &6445864549170875546
 Animation:
   m_ObjectHideFlags: 0

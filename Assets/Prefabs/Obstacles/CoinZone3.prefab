@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CoinZone3
       objectReference: {fileID: 0}
+    - target: {fileID: 1000012067914542, guid: 9af35e07c30aa034aabf0fcb0b44f239, type: 3}
+      propertyPath: m_TagString
+      value: Obstacle
+      objectReference: {fileID: 0}
     - target: {fileID: 4000011011581390, guid: 9af35e07c30aa034aabf0fcb0b44f239, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.299999

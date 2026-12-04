@@ -21,7 +21,6 @@ public class ObstacleDeplacement : MonoBehaviour
             {
                 Vector3 direction = targetPoint.transform.position - transform.position;
                 direction.Normalize();
-                print(direction);
                 transform.position += direction * (speed * Time.deltaTime);
             }
             else if (transform.position != targetPoint.transform.position)

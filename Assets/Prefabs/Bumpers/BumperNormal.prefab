@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db60092cdd7825c4ea394058af1cd393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  strenght: 10
+  strenght: 16
   animation: {fileID: 2550590298613224863}
   score: 10
 --- !u!111 &2550590298613224863

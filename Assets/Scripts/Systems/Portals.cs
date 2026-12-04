@@ -24,7 +24,7 @@ public class Portals : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Ball")
+        if (other.CompareTag("Ball"))
         {
             if (changeScene)
             {

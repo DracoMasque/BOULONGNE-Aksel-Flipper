@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,7 +11,8 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI lifeCountText;
     public Transform originePos;
     public CinemachineCamera currentCamera;
-    private float timer;
+    [HideInInspector] public float seconde;
+    [HideInInspector] public int minute;
 
     void Awake()
     {
@@ -30,6 +32,11 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        timer += Time.unscaledDeltaTime;
+        seconde += Time.unscaledDeltaTime;
+        if (seconde > 60)
+        {
+            minute++;
+            seconde = 0;
+        }
     }
 }

@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 762341355681685537}
   - component: {fileID: 3353784203447225208}
   - component: {fileID: 7709966213694002746}
+  - component: {fileID: 5139031390885936304}
   m_Layer: 5
   m_Name: DashCounter
   m_TagString: Untagged
@@ -165,7 +166,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.5655, y: 1.5655, z: 1.5655}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 9142255887026575341}
   m_Father: {fileID: 0}
@@ -213,3 +214,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!111 &5139031390885936304
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8429477280382114102}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 9bf7e2455fc1eb84ba6ad19138ca95b6, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 9bf7e2455fc1eb84ba6ad19138ca95b6, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
