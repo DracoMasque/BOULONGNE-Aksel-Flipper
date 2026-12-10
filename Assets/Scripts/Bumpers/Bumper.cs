@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -10,7 +11,14 @@ public class Bumper : MonoBehaviour
     public float score = 10;
     public bool giveScore = true;
     public float incremantModifier = 1.0f;
+    public float globalForce = 1f;
     
+    private CinemachineImpulseSource impulseSource;
+
+    void Start()
+    {
+        impulseSource = GetComponent<CinemachineImpulseSource>();
+    }
     private void OnCollisionEnter(Collision collision)
     {
         Vector3 force;
@@ -27,6 +35,7 @@ public class Bumper : MonoBehaviour
             {
                 ScoreManager.instance.zonesModifiers[ScoreManager.instance.activeZone] += incremantModifier;
                 ScoreManager.instance.RefreshModifierText();
+                impulseSource.GenerateImpulseWithForce(globalForce);
             }
         }
         

@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class BumperNormal : MonoBehaviour
@@ -7,6 +8,14 @@ public class BumperNormal : MonoBehaviour
     public int score = 10;
     public bool giveScore = true;
     public float incremantModifier = 1.0f;
+    public float globalForce = 1f;
+    
+    private CinemachineImpulseSource impulseSource;
+    
+    void Start()
+    {
+        impulseSource = GetComponent<CinemachineImpulseSource>();
+    }
     
     private void OnCollisionEnter(Collision collision)
     {
@@ -24,6 +33,7 @@ public class BumperNormal : MonoBehaviour
             {
                 ScoreManager.instance.zonesModifiers[ScoreManager.instance.activeZone] += incremantModifier;
                 ScoreManager.instance.RefreshModifierText();
+                impulseSource.GenerateImpulseWithForce(globalForce);
             }
         }
         animation.Play();
