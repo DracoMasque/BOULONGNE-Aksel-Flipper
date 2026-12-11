@@ -12,6 +12,7 @@ public class Bumper : MonoBehaviour
     public bool giveScore = true;
     public float incremantModifier = 1.0f;
     public float globalForce = 1f;
+    public Tutorial tuto;
     
     private CinemachineImpulseSource impulseSource;
 
@@ -30,12 +31,22 @@ public class Bumper : MonoBehaviour
             if (giveScore)
             {
                 ScoreManager.instance.AddScore(score);
+                if (tuto && tuto.bumperTutoDone)
+                {
+                    tuto.bumperPoint = true;
+                    if (tuto.bumperMult && tuto.bumperPoint) tuto.BumperTutorialDone();
+                }
             }
             else
             {
                 ScoreManager.instance.zonesModifiers[ScoreManager.instance.activeZone] += incremantModifier;
                 ScoreManager.instance.RefreshModifierText();
                 impulseSource.GenerateImpulseWithForce(globalForce);
+                if (tuto && tuto.bumperTutoDone)
+                {
+                    tuto.bumperMult = true;
+                    if (tuto.bumperMult && tuto.bumperPoint) tuto.BumperTutorialDone();
+                }
             }
         }
         

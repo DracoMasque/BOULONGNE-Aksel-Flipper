@@ -7,13 +7,13 @@ public class RecupItem : MonoBehaviour
 {
     public List<GameObject> propultionItems;
     public TextMeshProUGUI dashNumber;
-    private Animation dashNumberAnimation;
+    [SerializeField] private Animation dashNumberAnimation;
     
     [SerializeField] private Tutorial tuto;
 
     void Start()
     {
-        dashNumberAnimation = dashNumber.gameObject.GetComponentInParent<Animation>();    
+        if (!dashNumberAnimation) dashNumberAnimation = dashNumber.GetComponentInParent<Animation>();    
     }
     
     private void OnTriggerEnter(Collider other)
@@ -23,9 +23,9 @@ public class RecupItem : MonoBehaviour
             propultionItems.Add(other.gameObject);
             other.gameObject.SetActive(false);
             RefreshNumber();
-            if (tuto != null && tuto.itemRecupTextDone)
+            if (tuto && tuto.itemRecupTutoDone)
             {
-                tuto.RecupItemDone();
+                tuto.ItemRecupTutorialDone();
             }
         }
     }

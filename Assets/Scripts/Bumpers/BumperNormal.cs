@@ -12,6 +12,8 @@ public class BumperNormal : MonoBehaviour
     
     private CinemachineImpulseSource impulseSource;
     
+    public Tutorial tuto;
+    
     void Start()
     {
         impulseSource = GetComponent<CinemachineImpulseSource>();
@@ -28,12 +30,22 @@ public class BumperNormal : MonoBehaviour
             if (giveScore)
             {
                 ScoreManager.instance.AddScore(score);
+                if (tuto && tuto.bumperTutoDone)
+                {
+                    tuto.bumperPoint = true;
+                    if (tuto.bumperMult && tuto.bumperPoint) tuto.BumperTutorialDone();
+                }
             }
             else
             {
                 ScoreManager.instance.zonesModifiers[ScoreManager.instance.activeZone] += incremantModifier;
                 ScoreManager.instance.RefreshModifierText();
                 impulseSource.GenerateImpulseWithForce(globalForce);
+                if (tuto && tuto.bumperTutoDone)
+                {
+                    tuto.bumperMult = true;
+                    if (tuto.bumperMult && tuto.bumperPoint) tuto.BumperTutorialDone();
+                }
             }
         }
         animation.Play();

@@ -97,7 +97,7 @@ public class SelfPaddle : MonoBehaviour
         {
             Time.timeScale = 1;
             anim.Play();
-            if (tuto != null && tuto.itemTutorialDone)
+            if (tuto && tuto.itemTutoDone)
             {
                 tuto.ItemTutorialDone();
             }

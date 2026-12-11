@@ -37,9 +37,9 @@ public class Paddle : MonoBehaviour
             jointSpring.targetPosition = originePos;
         }
         hinge.spring = jointSpring;
-        if (tuto != null && tuto.paddleInputTutoDone)
+        if (tuto && tuto.paddleInputTutoDone)
         {
-            tuto.PaddleInputTutoDone();
+            tuto.PaddleTutorialDone();
         }
     }
 }

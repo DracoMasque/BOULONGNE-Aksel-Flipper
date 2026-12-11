@@ -1,9 +1,12 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Tutorial : MonoBehaviour
 {
-    public bool onGoing = true;
     public GameObject paddleText;
+    public GameObject bumperHolder;
+    public GameObject bumperText;
     public GameObject itemHolder;
     public GameObject itemRecupText;
     public GameObject itemText;
@@ -11,29 +14,51 @@ public class Tutorial : MonoBehaviour
     public GameObject portalText;
 
     [HideInInspector] public bool paddleInputTutoDone = true;
-    [HideInInspector] public bool itemRecupTextDone = true;
-    [HideInInspector] public bool itemTutorialDone = true;
+    [HideInInspector] public bool bumperTutoDone = true;
+    [HideInInspector] public bool itemRecupTutoDone = true;
+    [HideInInspector] public bool itemTutoDone = true;
+
+    [HideInInspector] public bool bumperPoint;
+    [HideInInspector] public bool bumperMult;
     
-    public void PaddleInputTutoDone()
+    Coroutine currentCoroutine = null;
+
+    public void PaddleTutorialDone()
     {
-        itemHolder.SetActive(true);
-        paddleText.SetActive(false);
-        itemRecupText.SetActive(true);
+        if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+        StartCoroutine(ChangeTexte(bumperText, paddleText, bumperHolder));
         paddleInputTutoDone = false;
+    }
+
+    public void BumperTutorialDone()
+    {
+        if (bumperPoint && bumperMult)
+        {
+            if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+            StartCoroutine(ChangeTexte(itemRecupText, bumperText, itemHolder));
+            bumperTutoDone = false;
+        }
+    }
+
+    public void ItemRecupTutorialDone()
+    {
+        if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+        StartCoroutine(ChangeTexte(itemText, itemRecupText));
+        itemRecupTutoDone = false;
     }
 
     public void ItemTutorialDone()
     {
-        itemText.SetActive(false);
-        portal.SetActive(true);
-        portalText.SetActive(true);
-        itemTutorialDone = false;
+        if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+        StartCoroutine(ChangeTexte(portalText, itemText, portal));
+        itemTutoDone = false;
     }
 
-    public void RecupItemDone()
+    private IEnumerator ChangeTexte(GameObject textToApear, GameObject textToDeapear, GameObject objectToApear = null)
     {
-        itemText.SetActive(true);
-        itemRecupText.SetActive(false);
-        itemRecupTextDone = false;
+        yield return new WaitForSeconds(2f);
+        textToApear.SetActive(true);
+        textToDeapear.SetActive(false);
+        if (objectToApear) objectToApear.SetActive(true);
     }
 }

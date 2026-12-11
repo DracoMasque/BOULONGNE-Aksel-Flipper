@@ -24,6 +24,8 @@ public class ScoreManager : MonoBehaviour
     
     [SerializeField] private GameObject endPortalCountainer;
 
+    public Tutorial tuto;
+
     private void Awake()
     {
         instance = this;
@@ -32,10 +34,13 @@ public class ScoreManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        scoreText = GameObject.Find("ScoreText").GetComponent<TextMeshProUGUI>();
-        scoreAnimation = GameObject.Find("ScoreText").GetComponent<Animation>();
-        modifierText = GameObject.Find("ModifierText").GetComponent<TextMeshProUGUI>();
-        modifierAnimation = GameObject.Find("ModifierText").GetComponent<Animation>();
+        if (!tuto)
+        {
+            scoreText = GameObject.Find("ScoreText").GetComponent<TextMeshProUGUI>();
+            modifierText = GameObject.Find("ModifierText").GetComponent<TextMeshProUGUI>();
+        }
+        scoreAnimation = scoreText.GetComponent<Animation>();
+        modifierAnimation = modifierText.GetComponent<Animation>();
         RefreshScoreText();
         RefreshModifierText();
     }
@@ -43,7 +48,7 @@ public class ScoreManager : MonoBehaviour
     public void AddScore(float points)
     {
         score += points * zonesModifiers[activeZone];
-        IsScoreObjetif();
+        if (!tuto) IsScoreObjetif();
         RefreshScoreText();
     }
 
@@ -51,8 +56,16 @@ public class ScoreManager : MonoBehaviour
     {
         if (scoreText != null)
         {
-            scoreText.text = "Objectif : " + score + "/" + objectif;
-            scoreAnimation.Play();
+            if (tuto)
+            {
+                scoreText.text = score.ToString();
+                scoreAnimation.Play();
+            }
+            else
+            {
+                scoreText.text = "Objectif : " + score + "/" + objectif;
+                scoreAnimation.Play(); 
+            }
         }
     }
     

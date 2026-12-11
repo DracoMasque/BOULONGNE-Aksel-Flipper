@@ -129,6 +129,9 @@ MonoBehaviour:
   strenght: 16
   animation: {fileID: 2550590298613224863}
   score: 10
+  giveScore: 1
+  incremantModifier: 1
+  globalForce: 0
 --- !u!111 &2550590298613224863
 Animation:
   m_ObjectHideFlags: 0

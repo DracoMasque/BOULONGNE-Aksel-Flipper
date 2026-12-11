@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 210238138946868188}
   - component: {fileID: 7437938844743938949}
+  - component: {fileID: 4129888477211718843}
+  - component: {fileID: 5165239299649151825}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -44,7 +46,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c38d3040dd1480847874729eba72334d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManger
-  lifeCount: 3
   ball: {fileID: 0}
   lifeCountText: {fileID: 0}
   originePos: {fileID: 0}
+  currentCamera: {fileID: 0}
+  seconde: 0
+  minute: 0
+--- !u!114 &4129888477211718843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367776928401691027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3d5f1b0bd752b543931831583c673c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  scoreText: {fileID: 0}
+  modifierText: {fileID: 0}
+  score: 0
+  objectif: 500
+  zonesModifiers:
+  - key: 0
+    value: 1
+  - key: 1
+    value: 0.5
+  - key: 2
+    value: 2
+  activeZone: 0
+  endPortalCountainer: {fileID: 0}
+  tuto: {fileID: 0}
+--- !u!114 &5165239299649151825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367776928401691027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf9ea54ade9d3ec4aa25b187d4905634, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuManager
+  menu: {fileID: 0}
