@@ -13,7 +13,7 @@ public class Portals : MonoBehaviour
 
     private Camera Background;
     
-    [SerializeField] private SceneAsset targetScene;
+    [SerializeField] private string targetScene;
     [SerializeField] private bool changeScene = false;
 
     void Start()
@@ -28,7 +28,7 @@ public class Portals : MonoBehaviour
         {
             if (changeScene)
             {
-                SceneManager.LoadScene(targetScene.name);
+                SceneManager.LoadScene(targetScene);
             }
             else
             {

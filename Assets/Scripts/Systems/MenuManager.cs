@@ -1,11 +1,18 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
-    bool paused = false;
+    [HideInInspector] public bool paused = false;
     public GameObject menu;
+    public static MenuManager instance;
+
+    void Awake()
+    {
+        if (instance == null) instance = this;
+    }
     
     public void Pause(InputAction.CallbackContext ctx)
     {
@@ -32,11 +39,25 @@ public class MenuManager : MonoBehaviour
         Time.timeScale = 1;
         paused = false;
     }
+    
+    public void Unstuck()
+    {
+        menu.SetActive(false);
+        Time.timeScale = 1;
+        GameManager.instance.SpawnBall();
+        paused = false;
+    }
 
     public void ReLoad()
     {
         Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void ChangeScene(string scene)
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(scene);
     }
 
     public void Quit()

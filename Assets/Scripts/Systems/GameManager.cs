@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public CinemachineCamera currentCamera;
     [HideInInspector] public float seconde;
     [HideInInspector] public int minute;
+    [HideInInspector] public int deathNumber;
 
     void Awake()
     {

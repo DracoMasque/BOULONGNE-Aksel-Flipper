@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: giveScore
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 182758669162043397, guid: 0088a7cee84730040a6af937c96f9442, type: 3}
+      propertyPath: globalForce
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3291557931667712774, guid: 0088a7cee84730040a6af937c96f9442, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -70,14 +74,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4463003105481705619, guid: 0088a7cee84730040a6af937c96f9442, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -8311087595150521720}
+      addedObject: {fileID: 47505339320063779}
   m_SourcePrefab: {fileID: 100100000, guid: 0088a7cee84730040a6af937c96f9442, type: 3}
 --- !u!1 &5960320458972236215 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4463003105481705619, guid: 0088a7cee84730040a6af937c96f9442, type: 3}
   m_PrefabInstance: {fileID: 8023314801444471076}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &-8311087595150521720
+--- !u!114 &47505339320063779
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
